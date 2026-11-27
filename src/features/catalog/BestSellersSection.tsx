@@ -11,7 +11,7 @@ export function BestSellersSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3">
+    <section id="meilleures-ventes" className="flex scroll-mt-40 flex-col gap-3">
       <h2 className="text-lg font-semibold text-brand-900">🏆 Meilleures ventes</h2>
       <ProductGrid products={data ?? []} isLoading={isLoading} />
     </section>

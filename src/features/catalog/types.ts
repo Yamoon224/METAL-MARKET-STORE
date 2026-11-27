@@ -5,6 +5,7 @@ export interface Category {
   icon: string | null
   sort_order: number
   is_active: boolean
+  products_count?: number
 }
 
 export interface ProductVariant {
