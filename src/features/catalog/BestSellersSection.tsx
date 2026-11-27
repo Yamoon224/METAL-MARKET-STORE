@@ -1,7 +1,8 @@
 'use client'
 
 import { useBestSellers } from './useBestSellers'
-import { ProductGrid } from './ProductGrid'
+import { ProductCard } from './ProductCard'
+import { ProductRail, RailItem } from './ProductRail'
 
 export function BestSellersSection() {
   const { data, isLoading } = useBestSellers()
@@ -11,9 +12,16 @@ export function BestSellersSection() {
   }
 
   return (
-    <section id="meilleures-ventes" className="flex scroll-mt-40 flex-col gap-3">
-      <h2 className="text-lg font-semibold text-brand-900">🏆 Meilleures ventes</h2>
-      <ProductGrid products={data ?? []} isLoading={isLoading} />
-    </section>
+    <ProductRail id="meilleures-ventes" title="🔥 Meilleures ventes" color="dark">
+      {isLoading ? (
+        <p className="p-4 text-brand-700">Chargement des produits…</p>
+      ) : (
+        (data ?? []).map((product) => (
+          <RailItem key={product.id}>
+            <ProductCard product={product} />
+          </RailItem>
+        ))
+      )}
+    </ProductRail>
   )
 }

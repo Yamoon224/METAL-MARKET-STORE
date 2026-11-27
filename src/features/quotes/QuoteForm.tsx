@@ -71,6 +71,7 @@ export function QuoteForm() {
         </label>
         <input
           id="customer_name"
+          placeholder="ex. Jean Kouassi"
           name="customer_name"
           type="text"
           required
@@ -91,6 +92,7 @@ export function QuoteForm() {
         </label>
         <input
           id="customer_phone"
+          placeholder="ex. 07 07 20 97 79"
           name="customer_phone"
           type="tel"
           required
@@ -111,6 +113,7 @@ export function QuoteForm() {
         </label>
         <textarea
           id="project_description"
+          placeholder="Décrivez votre projet : type de chantier, quantités, délai…"
           name="project_description"
           rows={4}
           required
@@ -131,6 +134,7 @@ export function QuoteForm() {
         </label>
         <textarea
           id="desired_items"
+          placeholder="ex. 200 barres de fer Ø12, 50 tôles bac alu"
           name="desired_items"
           rows={3}
           value={desiredItems}

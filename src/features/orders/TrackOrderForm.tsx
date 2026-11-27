@@ -56,6 +56,7 @@ export function TrackOrderForm({ initialReference = '' }: TrackOrderFormProps) {
           </label>
           <input
             id="reference"
+            placeholder="ex. MM-20261127-0001"
             value={reference}
             onChange={(event) => setReference(event.target.value)}
             required
@@ -74,6 +75,7 @@ export function TrackOrderForm({ initialReference = '' }: TrackOrderFormProps) {
           </label>
           <input
             id="phone"
+            placeholder="Téléphone utilisé à la commande"
             type="tel"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}

@@ -57,7 +57,7 @@ describe('ProductCard', () => {
     const user = userEvent.setup()
     render(<ProductCard product={buildProduct()} />)
 
-    await user.click(screen.getByRole('button', { name: /ajouter au panier/i }))
+    await user.click(screen.getByRole('button', { name: /^ajouter$/i }))
 
     expect(useCartStore.getState().items).toEqual([
       expect.objectContaining({ productVariantId: 10, quantity: 1 }),
@@ -96,7 +96,7 @@ describe('ProductCard', () => {
 
     render(<ProductCard product={product} />)
 
-    expect(screen.queryByRole('button', { name: /ajouter au panier/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^ajouter$/i })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /voir les options/i })).toHaveAttribute(
       'href',
       '/produits/fer-a-beton-haute-adherence',
@@ -109,7 +109,7 @@ describe('ProductCard', () => {
 
     await user.click(screen.getByRole('button', { name: /augmenter/i }))
     await user.click(screen.getByRole('button', { name: /augmenter/i }))
-    await user.click(screen.getByRole('button', { name: /ajouter au panier/i }))
+    await user.click(screen.getByRole('button', { name: /^ajouter$/i }))
 
     expect(useCartStore.getState().items).toEqual([
       expect.objectContaining({ productVariantId: 10, quantity: 3 }),
@@ -135,7 +135,7 @@ describe('ProductCard', () => {
 
     expect(screen.getByText('Sur devis')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /demander un devis/i })).toHaveAttribute('href', '/devis')
-    expect(screen.queryByRole('button', { name: /ajouter au panier/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^ajouter$/i })).not.toBeInTheDocument()
   })
 
   it('shows the discount badge from the variant', () => {
