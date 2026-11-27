@@ -3,6 +3,10 @@ import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { FloatingContact } from "@/components/layout/FloatingContact";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Toaster } from "@/components/layout/Toaster";
+import { CartDrawer } from "@/features/cart/CartDrawer";
+import { SiteFooter } from "@/features/settings/SiteFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,13 +32,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Providers>
+          <SiteHeader />
           {children}
+          <SiteFooter />
           <FloatingContact />
+          <CartDrawer />
+          <Toaster />
         </Providers>
       </body>
     </html>

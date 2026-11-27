@@ -1,10 +1,8 @@
 'use client'
 
-import Link from 'next/link'
-import { Card } from '@/components/ui/Card'
-import { PriceTag } from '@/components/ui/PriceTag'
-import { Button } from '@/components/ui/Button'
 import { useCartStore } from '@/features/cart/useCartStore'
+import { ProductTile } from '@/features/catalog/ProductTile'
+import { useToastStore } from '@/features/toast/useToastStore'
 import type { FlashSaleItem } from './types'
 
 export interface FlashSaleItemCardProps {
@@ -13,43 +11,41 @@ export interface FlashSaleItemCardProps {
 
 export function FlashSaleItemCard({ item }: FlashSaleItemCardProps) {
   const addItem = useCartStore((state) => state.addItem)
+  const showToast = useToastStore((state) => state.show)
+  const name = item.product_name ?? ''
 
-  function handleAddToCart() {
+  function handleAdd(quantity: number) {
     addItem(
       {
         productVariantId: item.product_variant_id,
-        productName: item.product_name ?? '',
+        productName: name,
         productSlug: item.product_slug ?? '',
         variantLabel: item.variant_label ?? '',
         unit: item.unit ?? '',
         unitPrice: item.sale_price,
       },
-      1,
+      quantity,
     )
+    showToast(`${quantity} × ${name} ajouté au panier`)
   }
 
   return (
-    <Card padding="sm" className="flex flex-col gap-2">
-      <Link href={`/produits/${item.product_slug}`} className="flex flex-col gap-2">
-        <div className="flex aspect-square items-center justify-center rounded-md bg-surface text-3xl">
-          {item.product_image_path ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={item.product_image_path}
-              alt={item.product_name ?? ''}
-              className="h-full w-full rounded-md object-cover"
-            />
-          ) : (
-            <span aria-hidden>🔩</span>
-          )}
-        </div>
-        <div>
-          <p className="font-medium text-brand-900">{item.product_name}</p>
-          <p className="text-xs text-brand-700">{item.variant_label}</p>
-        </div>
-      </Link>
-      <PriceTag price={item.sale_price} compareAtPrice={item.original_price} />
-      <Button onClick={handleAddToCart}>Ajouter au panier</Button>
-    </Card>
+    <ProductTile
+      href={`/produits/${item.product_slug}`}
+      name={name}
+      unitLabel={item.variant_label}
+      imageUrl={item.product_image_path}
+      discountPercent={item.discount_percent}
+      price={item.sale_price}
+      compareAtPrice={item.original_price}
+      ratingSeed={item.product_variant_id}
+      onAdd={handleAdd}
+      whatsappLine={{
+        productName: name,
+        variantLabel: item.variant_label ?? '',
+        quantity: 1,
+        unitPrice: item.sale_price,
+      }}
+    />
   )
 }
