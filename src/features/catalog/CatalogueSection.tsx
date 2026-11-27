@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { useCategories } from './useCategories'
 import { useProducts } from './useProducts'
 import { CategoryBar } from './CategoryBar'
@@ -16,7 +17,8 @@ export function CatalogueSection() {
   const [page, setPage] = useState(1)
 
   const categoriesQuery = useCategories()
-  const productsQuery = useProducts({ category: category ?? undefined, sort, onSale, page })
+  const search = useSearchParams().get('q') ?? undefined
+  const productsQuery = useProducts({ category: category ?? undefined, q: search, sort, onSale, page })
 
   function handleSelectCategory(slug: string | null) {
     setCategory(slug)
@@ -33,7 +35,9 @@ export function CatalogueSection() {
 
   return (
     <section id="produits" className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold text-brand-900">Tous les produits</h2>
+      <h2 className="text-lg font-semibold text-brand-900">
+        {search ? `Résultats pour « ${search} »` : 'Tous les produits'}
+      </h2>
       <CategoryBar
         categories={categoriesQuery.data ?? []}
         selectedSlug={category}

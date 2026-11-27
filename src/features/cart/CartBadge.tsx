@@ -10,10 +10,13 @@ export function CartBadge() {
   return (
     <Link
       href="/panier"
-      className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm font-medium text-brand-900 hover:bg-surface"
+      className="flex items-center gap-2 rounded-xl bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
     >
       <span aria-hidden>🛒</span>
-      <span>Panier ({count})</span>
+      <span>Panier</span>
+      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-header">
+        {count}
+      </span>
     </Link>
   )
 }

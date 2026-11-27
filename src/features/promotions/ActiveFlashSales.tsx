@@ -11,7 +11,7 @@ export function ActiveFlashSales() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div id="flash" className="flex scroll-mt-40 flex-col gap-6">
       {data.map((flashSale) => (
         <FlashSaleSection key={flashSale.id} flashSale={flashSale} />
       ))}
