@@ -1,15 +1,19 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { CategoryPageContent } from '@/features/catalog/CategoryPageContent'
 import { CartBadge } from '@/features/cart/CartBadge'
 import { SiteFooter } from '@/features/settings/SiteFooter'
 
-export default async function CategoryPage({
+async function Content({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  return <CategoryPageContent slug={slug} />
+}
+
+export default function CategoryPage({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params
-
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between border-b border-border px-4 py-3">
@@ -20,7 +24,9 @@ export default async function CategoryPage({
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        <CategoryPageContent slug={slug} />
+        <Suspense fallback={<p className="text-brand-700">Chargement…</p>}>
+          <Content params={params} />
+        </Suspense>
       </main>
 
       <SiteFooter />
