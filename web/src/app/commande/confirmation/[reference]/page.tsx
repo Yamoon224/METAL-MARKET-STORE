@@ -1,6 +1,6 @@
 'use client'
 
-import { use, useEffect, useState } from 'react'
+import { Suspense, use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { OrderRecap } from '@/features/orders/OrderRecap'
@@ -11,6 +11,16 @@ export default function OrderConfirmationPage({
 }: {
   params: Promise<{ reference: string }>
 }) {
+  return (
+    <Suspense
+      fallback={<main className="mx-auto w-full max-w-xl px-4 py-8 text-brand-700">Chargement…</main>}
+    >
+      <OrderConfirmation params={params} />
+    </Suspense>
+  )
+}
+
+function OrderConfirmation({ params }: { params: Promise<{ reference: string }> }) {
   const { reference } = use(params)
   const [hydrated, setHydrated] = useState(false)
   const order = useLastOrderStore((state) => state.order)
