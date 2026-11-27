@@ -21,7 +21,7 @@ export function CategoryBar({ categories, selectedSlug, onSelect }: CategoryBarP
         aria-pressed={!selectedSlug}
         className={clsx(
           'shrink-0 rounded-full border border-border px-3 py-1.5 text-sm font-medium transition-colors',
-          !selectedSlug ? 'bg-brand-900 text-white' : 'bg-background text-brand-900 hover:bg-surface',
+          !selectedSlug ? 'bg-brand-900 text-background' : 'bg-background text-brand-900 hover:bg-surface',
         )}
       >
         Tout voir
@@ -37,7 +37,7 @@ export function CategoryBar({ categories, selectedSlug, onSelect }: CategoryBarP
             aria-pressed={isSelected}
             className={clsx(
               'shrink-0 rounded-full border border-border px-3 py-1.5 text-sm font-medium transition-colors',
-              isSelected ? 'bg-brand-900 text-white' : 'bg-background text-brand-900 hover:bg-surface',
+              isSelected ? 'bg-brand-900 text-background' : 'bg-background text-brand-900 hover:bg-surface',
             )}
           >
             {category.icon && <span className="mr-1">{category.icon}</span>}

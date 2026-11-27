@@ -1,9 +1,13 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProductCard } from './ProductCard'
 import { useCartStore } from '@/features/cart/useCartStore'
 import type { Product } from './types'
+
+vi.mock('@/features/settings/useSiteSettings', () => ({
+  useSiteSettings: () => ({ data: { whatsapp_number: '2250700000000' } }),
+}))
 
 const category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
 
@@ -97,5 +101,52 @@ describe('ProductCard', () => {
       'href',
       '/produits/fer-a-beton-haute-adherence',
     )
+  })
+
+  it('adds the chosen quantity with the stepper', async () => {
+    const user = userEvent.setup()
+    render(<ProductCard product={buildProduct()} />)
+
+    await user.click(screen.getByRole('button', { name: /augmenter/i }))
+    await user.click(screen.getByRole('button', { name: /augmenter/i }))
+    await user.click(screen.getByRole('button', { name: /ajouter au panier/i }))
+
+    expect(useCartStore.getState().items).toEqual([
+      expect.objectContaining({ productVariantId: 10, quantity: 3 }),
+    ])
+  })
+
+  it('shows a WhatsApp order link reflecting the quantity', async () => {
+    const user = userEvent.setup()
+    render(<ProductCard product={buildProduct()} />)
+
+    await user.click(screen.getByRole('button', { name: /augmenter/i }))
+
+    const link = screen.getByRole('link', { name: /commander sur whatsapp/i })
+    expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/2250700000000\?text=/)
+    expect(decodeURIComponent(link.getAttribute('href')!)).toContain('2 × Fer à béton haute adhérence')
+  })
+
+  it('shows "Sur devis" and a quote link when the product has no price', () => {
+    const base = buildProduct()
+    const product = buildProduct({ variants: [{ ...base.variants[0], price: 0, effective_price: 0 }] })
+
+    render(<ProductCard product={product} />)
+
+    expect(screen.getByText('Sur devis')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /demander un devis/i })).toHaveAttribute('href', '/devis')
+    expect(screen.queryByRole('button', { name: /ajouter au panier/i })).not.toBeInTheDocument()
+  })
+
+  it('shows the discount badge from the variant', () => {
+    const base = buildProduct()
+    const product = buildProduct({
+      has_discount: true,
+      variants: [{ ...base.variants[0], compare_at_price: 6000, discount_percent: 17 }],
+    })
+
+    render(<ProductCard product={product} />)
+
+    expect(screen.getAllByText('-17%').length).toBeGreaterThan(0)
   })
 })

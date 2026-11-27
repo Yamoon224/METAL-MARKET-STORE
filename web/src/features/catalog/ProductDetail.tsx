@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useCartStore } from '@/features/cart/useCartStore'
 import { useProduct } from './useProduct'
 import { VariantPicker } from './VariantPicker'
+import { WhatsappOrderButton } from './WhatsappOrderButton'
 import type { ProductVariant } from './types'
 
 export interface ProductDetailProps {
@@ -130,6 +131,17 @@ export function ProductDetail({ slug }: ProductDetailProps) {
         <Button onClick={handleAddToCart} disabled={!canAddToCart}>
           {justAdded ? 'Ajouté ✓' : 'Ajouter au panier'}
         </Button>
+
+        {selectedVariant && canAddToCart && (
+          <WhatsappOrderButton
+            line={{
+              productName: product.name,
+              variantLabel: selectedVariant.label,
+              quantity,
+              unitPrice: selectedVariant.effective_price,
+            }}
+          />
+        )}
       </div>
     </div>
   )

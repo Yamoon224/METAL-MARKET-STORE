@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import type { Order } from './types'
 
 interface LastOrderState {
@@ -8,15 +9,26 @@ interface LastOrderState {
   clear: () => void
 }
 
+export const LAST_ORDER_STORAGE_KEY = 'mm-last-order'
+
 /**
- * Holds the just-created order in memory only (no persistence) so the
- * confirmation page can render it right after checkout without re-fetching.
- * Lost on a hard refresh by design — the confirmation page falls back
- * gracefully when `order.reference` doesn't match what's in the URL.
+ * Keeps the just-created order for the confirmation page. Persisted to
+ * sessionStorage so a hard refresh still works; hydration is manual
+ * (`useLastOrderStore.persist.rehydrate()`) to avoid an SSR/client mismatch.
  */
-export const useLastOrderStore = create<LastOrderState>()((set) => ({
-  order: null,
-  whatsappLink: null,
-  setLastOrder: (order, whatsappLink) => set({ order, whatsappLink }),
-  clear: () => set({ order: null, whatsappLink: null }),
-}))
+export const useLastOrderStore = create<LastOrderState>()(
+  persist(
+    (set) => ({
+      order: null,
+      whatsappLink: null,
+      setLastOrder: (order, whatsappLink) => set({ order, whatsappLink }),
+      clear: () => set({ order: null, whatsappLink: null }),
+    }),
+    {
+      name: LAST_ORDER_STORAGE_KEY,
+      storage: createJSONStorage(() => sessionStorage),
+      partialize: (state) => ({ order: state.order, whatsappLink: state.whatsappLink }),
+      skipHydration: true,
+    },
+  ),
+)
