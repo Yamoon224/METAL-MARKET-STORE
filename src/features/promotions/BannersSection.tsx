@@ -12,8 +12,8 @@ export function BannersSection() {
 
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {data.map((banner) => (
-        <HeroBanner key={banner.id} banner={banner} />
+      {data.map((banner, index) => (
+        <HeroBanner key={banner.id} banner={banner} index={index} />
       ))}
     </section>
   )

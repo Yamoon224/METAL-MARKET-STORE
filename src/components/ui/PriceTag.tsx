@@ -16,7 +16,7 @@ export function PriceTag({ price, compareAtPrice, className }: PriceTagProps) {
   return (
     <div className={className}>
       <div className="flex items-baseline gap-2">
-        <span className="font-semibold text-brand-900">{formatFcfa(price)}</span>
+        <span className="text-lg font-bold text-price">{formatFcfa(price)}</span>
         {hasDiscount && (
           <span className="text-sm text-brand-700 line-through">{formatFcfa(compareAtPrice!)}</span>
         )}

@@ -1,9 +1,9 @@
 'use client'
 
-import { use } from 'react'
+import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { formatFcfa } from '@/lib/currency'
 import { Button } from '@/components/ui/Button'
+import { OrderRecap } from '@/features/orders/OrderRecap'
 import { useLastOrderStore } from '@/features/orders/useLastOrderStore'
 
 export default function OrderConfirmationPage({
@@ -12,16 +12,40 @@ export default function OrderConfirmationPage({
   params: Promise<{ reference: string }>
 }) {
   const { reference } = use(params)
+  const [hydrated, setHydrated] = useState(false)
   const order = useLastOrderStore((state) => state.order)
   const whatsappLink = useLastOrderStore((state) => state.whatsappLink)
+
+  useEffect(() => {
+    let cancelled = false
+
+    Promise.resolve(useLastOrderStore.persist.rehydrate()).finally(() => {
+      if (!cancelled) setHydrated(true)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (!hydrated) {
+    return <main className="mx-auto w-full max-w-xl px-4 py-8 text-brand-700">Chargement…</main>
+  }
 
   if (!order || order.reference !== reference || !whatsappLink) {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-col items-start gap-3 px-4 py-8">
         <h1 className="text-2xl font-semibold text-brand-900">Commande introuvable</h1>
         <p className="text-brand-700">
-          Si vous venez de commander, vérifiez vos messages WhatsApp pour la confirmation.
+          Si vous venez de commander, vérifiez vos messages WhatsApp pour la confirmation, ou
+          retrouvez votre commande avec sa référence et votre téléphone.
         </p>
+        <Link
+          href={`/commande/suivi?reference=${encodeURIComponent(reference)}`}
+          className="text-accent-600 underline"
+        >
+          Suivre ma commande
+        </Link>
         <Link href="/" className="text-accent-600 underline">
           Retour à la boutique
         </Link>
@@ -32,25 +56,8 @@ export default function OrderConfirmationPage({
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-8">
       <h1 className="text-2xl font-semibold text-brand-900">Merci pour votre commande !</h1>
-      <p className="text-brand-700">
-        Référence : <span className="font-medium">{order.reference}</span>
-      </p>
 
-      <div className="flex flex-col divide-y divide-border">
-        {order.items.map((item) => (
-          <div key={item.id} className="flex items-center justify-between py-2">
-            <span>
-              {item.quantity} × {item.product_name} ({item.variant_label})
-            </span>
-            <span className="font-medium">{formatFcfa(item.line_total)}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex items-center justify-between border-t border-border pt-2 text-lg font-semibold text-brand-900">
-        <span>Total</span>
-        <span>{formatFcfa(order.total)}</span>
-      </div>
+      <OrderRecap order={order} />
 
       <p className="text-brand-700">
         Confirmez votre commande avec notre équipe sur WhatsApp pour organiser la livraison et le

@@ -10,6 +10,10 @@ vi.mock('./useProduct', () => ({
   useProduct: vi.fn(),
 }))
 
+vi.mock('@/features/settings/useSiteSettings', () => ({
+  useSiteSettings: () => ({ data: { whatsapp_number: '2250700000000' } }),
+}))
+
 const category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
 
 function buildProduct(overrides: Partial<Product> = {}): Product {

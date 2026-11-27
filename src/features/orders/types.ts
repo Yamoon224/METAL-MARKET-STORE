@@ -42,3 +42,5 @@ export interface CreateOrderResponse {
   data: Order
   whatsapp_link: string
 }
+
+export type LookupOrderResponse = CreateOrderResponse

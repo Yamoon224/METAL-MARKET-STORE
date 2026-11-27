@@ -27,7 +27,7 @@ const TRUST_STRIP = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-border px-4 py-3">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background px-4 py-3">
         <p className="text-lg font-bold text-brand-900">
           METAL<span className="text-accent-500"> MARKET</span>
         </p>
@@ -39,7 +39,7 @@ export default function Home() {
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {TRUST_STRIP.map((item) => (
-            <div key={item.title} className="flex items-start gap-3 rounded-lg border border-border p-4">
+            <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-border bg-background p-4">
               <span aria-hidden className="text-2xl">
                 {item.icon}
               </span>
@@ -57,13 +57,13 @@ export default function Home() {
 
         <CatalogueSection />
 
-        <section className="flex flex-col items-center gap-3 rounded-lg bg-surface p-6 text-center">
+        <section className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-background p-6 text-center">
           <h2 className="text-lg font-semibold text-brand-900">
             Un gros chantier ? Un produit introuvable ?
           </h2>
           <Link
             href="/devis"
-            className="inline-flex items-center justify-center rounded-md bg-accent-500 px-5 py-2.5 font-medium text-white hover:bg-accent-600"
+            className="inline-flex items-center justify-center rounded-xl bg-accent-500 px-5 py-2.5 font-medium text-white hover:bg-accent-600"
           >
             Demander un devis
           </Link>
