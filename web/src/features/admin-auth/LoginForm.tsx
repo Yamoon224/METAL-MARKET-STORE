@@ -1,0 +1,99 @@
+'use client'
+
+import { useState, type FormEvent } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Button } from '@/components/ui/Button'
+import { ApiError } from '@/lib/apiClient'
+import { login } from './api'
+
+export function LoginForm() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
+  const [formError, setFormError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setFieldErrors({})
+    setFormError(null)
+    setIsSubmitting(true)
+
+    try {
+      await login({ email, password })
+
+      const next = searchParams.get('next')
+      router.push(next && next.startsWith('/admin') ? next : '/admin/dashboard')
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.status === 422 && error.body.errors) {
+          setFieldErrors(error.body.errors)
+        } else {
+          setFormError(error.body.message)
+        }
+      } else {
+        setFormError('Une erreur est survenue. Réessayez.')
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      {formError && (
+        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          {formError}
+        </p>
+      )}
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor="email" className="text-sm font-medium">
+          Email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="rounded-md border border-border px-3 py-2"
+        />
+        {fieldErrors.email?.map((message) => (
+          <p key={message} className="text-sm text-red-700">
+            {message}
+          </p>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor="password" className="text-sm font-medium">
+          Mot de passe
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          className="rounded-md border border-border px-3 py-2"
+        />
+        {fieldErrors.password?.map((message) => (
+          <p key={message} className="text-sm text-red-700">
+            {message}
+          </p>
+        ))}
+      </div>
+
+      <Button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Connexion…' : 'Se connecter'}
+      </Button>
+    </form>
+  )
+}
