@@ -17,7 +17,7 @@ export function Card({ children, padding = 'md', className }: CardProps) {
   return (
     <div
       className={clsx(
-        'rounded-lg border border-border bg-background',
+        'rounded-2xl border border-border bg-background',
         PADDING_CLASSES[padding],
         className,
       )}
