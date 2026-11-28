@@ -10,7 +10,7 @@ export function QuantityStepper({ value, onChange, max }: QuantityStepperProps) 
   const canIncrease = max === undefined || value < max
 
   return (
-    <div className="flex items-center rounded-xl bg-surface">
+    <div className="flex flex-none items-center justify-between rounded-xl bg-surface">
       <button
         type="button"
         aria-label="Diminuer la quantité"
