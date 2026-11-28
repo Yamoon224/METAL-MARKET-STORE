@@ -6,7 +6,7 @@ const baseItem: Omit<CartItem, 'quantity'> = {
   productVariantId: 1,
   productName: 'Fer à béton haute adhérence',
   productSlug: 'fer-a-beton-haute-adherence',
-  variantLabel: 'Ø12 — barre 12 m',
+  variantLabel: 'Ø12 - barre 12 m',
   unit: 'barre',
   unitPrice: 5000,
 }
