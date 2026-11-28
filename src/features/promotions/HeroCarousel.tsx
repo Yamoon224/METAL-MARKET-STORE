@@ -12,7 +12,7 @@ const GRADIENTS = [
 ]
 
 const ARROW =
-  'absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg text-header'
+  'absolute top-1/2 hidden h-10 w-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg text-header'
 
 export function HeroCarousel() {
   const { data: banners } = useBanners()
@@ -37,15 +37,15 @@ export function HeroCarousel() {
   return (
     <section
       aria-roledescription="carrousel"
-      className={`relative flex min-h-[24rem] overflow-hidden rounded-2xl bg-gradient-to-br ${GRADIENTS[active % GRADIENTS.length]} text-white`}
+      className={`relative flex min-h-[18rem] overflow-hidden sm:min-h-[24rem] rounded-2xl bg-gradient-to-br ${GRADIENTS[active % GRADIENTS.length]} text-white`}
     >
-      <div className="relative z-10 flex max-w-[65%] flex-col items-start justify-center gap-4 px-14 py-8">
+      <div className="relative z-10 flex max-w-[75%] flex-col items-start justify-center gap-3 px-5 py-6 sm:max-w-[65%] sm:gap-4 sm:px-14 sm:py-8">
         {banner.discount_label && (
           <span className="rounded-md bg-yellow-400 px-3 py-1 text-sm font-bold text-black">
             {banner.discount_label}
           </span>
         )}
-        <h2 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{banner.title}</h2>
+        <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-5xl">{banner.title}</h2>
         {banner.subtitle && <p className="text-white/80">{banner.subtitle}</p>}
         {banner.cta_link && banner.cta_label && (
           <Link
@@ -59,7 +59,7 @@ export function HeroCarousel() {
 
       {banner.image_path && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={banner.image_path} alt="" className="absolute bottom-0 right-0 h-4/5 object-contain" />
+        <img src={banner.image_path} alt="" className="absolute bottom-0 right-0 h-3/5 object-contain sm:h-4/5" />
       )}
 
       {count > 1 && (
