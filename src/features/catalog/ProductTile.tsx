@@ -62,10 +62,10 @@ export function ProductTile({
     : null
 
   return (
-    <article className="flex flex-col rounded-2xl border border-border bg-background p-3 transition-transform hover:-translate-y-1 hover:shadow-xl">
+    <article className="flex flex-col rounded-2xl border border-border bg-background p-2.5 transition-transform hover:-translate-y-1 hover:shadow-xl">
       <Link
         href={href}
-        className="relative grid h-32 place-items-center overflow-hidden rounded-xl text-6xl"
+        className="relative grid h-28 place-items-center overflow-hidden rounded-xl text-5xl"
         style={{ background: `color-mix(in srgb, hsl(${hue} 85% 55%) 17%, var(--background))` }}
       >
         {imageUrl ? (
@@ -81,18 +81,18 @@ export function ProductTile({
         ) : null}
       </Link>
 
-      <h3 className="mt-3 font-display text-xl font-semibold leading-tight text-brand-900">
+      <h3 className="mt-2.5 font-display text-lg font-semibold leading-tight text-brand-900">
         <Link href={href} className="hover:text-price">
           {name}
         </Link>
       </h3>
-      {unitLabel && <p className="text-sm text-brand-700">{unitLabel}</p>}
+      {unitLabel && <p className="text-xs text-brand-700">{unitLabel}</p>}
 
-      <p className="mt-1.5 text-[13px] text-[#f5a000]" aria-label="Note : 5 sur 5">
+      <p className="mt-1.5 text-xs text-[#f5a000]" aria-label="Note : 5 sur 5">
         ★★★★★<span className="ml-1 text-brand-700">({placeholderReviewCount(ratingSeed)})</span>
       </p>
 
-      <p className="my-2 font-display text-2xl font-bold text-price">
+      <p className="my-1.5 font-display text-xl font-bold text-price">
         {price ? (
           <>
             {formatFcfa(price)}
@@ -108,14 +108,14 @@ export function ProductTile({
       </p>
 
       {onAdd && price ? (
-        <div className="mt-auto flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <div className="mt-auto flex flex-wrap items-center gap-1.5 sm:flex-nowrap">
           <div className="flex basis-full sm:basis-auto [&>div]:w-full sm:[&>div]:w-auto">
             <QuantityStepper value={quantity} onChange={setQuantity} max={maxQuantity} />
           </div>
           <button
             type="button"
             onClick={() => onAdd(quantity)}
-            className="h-10 min-w-0 flex-1 rounded-xl bg-accent-500 px-2.5 font-semibold text-white hover:brightness-105 active:scale-[0.97]"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-accent-500 px-2 text-sm font-semibold text-white hover:brightness-105 active:scale-[0.97]"
           >
             Ajouter
           </button>
@@ -126,9 +126,9 @@ export function ProductTile({
               rel="noopener noreferrer"
               title="Commander ce produit sur WhatsApp"
               aria-label="Commander sur WhatsApp"
-              className="grid h-10 w-[42px] flex-none place-items-center rounded-xl bg-whatsapp text-white hover:brightness-105"
+              className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-whatsapp text-white hover:brightness-105"
             >
-              <WhatsappIcon />
+              <WhatsappIcon className="h-[18px] w-[18px]" />
             </a>
           )}
         </div>
@@ -136,7 +136,7 @@ export function ProductTile({
         fallbackCta && (
           <Link
             href={fallbackCta.href}
-            className="mt-auto inline-flex items-center justify-center rounded-xl bg-accent-500 px-4 py-2.5 font-semibold text-white hover:brightness-105"
+            className="mt-auto inline-flex h-9 items-center justify-center rounded-lg bg-accent-500 px-3 text-sm font-semibold text-white hover:brightness-105"
           >
             {fallbackCta.label}
           </Link>
