@@ -108,12 +108,14 @@ export function ProductTile({
       </p>
 
       {onAdd && price ? (
-        <div className="mt-auto flex flex-wrap gap-2">
-          <QuantityStepper value={quantity} onChange={setQuantity} max={maxQuantity} />
+        <div className="mt-auto flex flex-wrap items-center gap-2 sm:flex-nowrap">
+          <div className="flex basis-full sm:basis-auto [&>div]:w-full sm:[&>div]:w-auto">
+            <QuantityStepper value={quantity} onChange={setQuantity} max={maxQuantity} />
+          </div>
           <button
             type="button"
             onClick={() => onAdd(quantity)}
-            className="flex-1 rounded-xl bg-accent-500 px-2.5 py-2 font-semibold text-white hover:brightness-105 active:scale-[0.97]"
+            className="h-10 min-w-0 flex-1 rounded-xl bg-accent-500 px-2.5 font-semibold text-white hover:brightness-105 active:scale-[0.97]"
           >
             Ajouter
           </button>
