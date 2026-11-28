@@ -31,7 +31,7 @@ function buildProduct(overrides: Partial<Product> = {}): Product {
     variants: [
       {
         id: 10,
-        label: 'Ø12 — barre 12 m',
+        label: 'Ø12 - barre 12 m',
         sku: 'FB-12',
         unit: 'barre',
         price: 5000,

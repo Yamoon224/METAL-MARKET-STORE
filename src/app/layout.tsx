@@ -26,7 +26,7 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = {
   title: "Metal Market",
-  description: "Matériaux de construction en Côte d'Ivoire — fer à béton, tôles, quincaillerie.",
+  description: "Matériaux de construction en Côte d'Ivoire - fer à béton, tôles, quincaillerie.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

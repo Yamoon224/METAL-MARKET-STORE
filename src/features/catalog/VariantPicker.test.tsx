@@ -7,7 +7,7 @@ import type { ProductVariant } from './types'
 function buildVariant(overrides: Partial<ProductVariant> = {}): ProductVariant {
   return {
     id: 1,
-    label: 'Ø12 — barre 12 m',
+    label: 'Ø12 - barre 12 m',
     sku: 'FB-12',
     unit: 'barre',
     price: 5000,
@@ -26,7 +26,7 @@ describe('VariantPicker', () => {
 
     render(<VariantPicker variants={variants} value={1} onChange={vi.fn()} />)
 
-    expect(screen.getByText(/Ø12 — barre 12 m/)).toBeInTheDocument()
+    expect(screen.getByText(/Ø12 - barre 12 m/)).toBeInTheDocument()
     expect(screen.getByText(/Ø10/)).toBeInTheDocument()
   })
 

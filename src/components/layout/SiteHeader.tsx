@@ -26,7 +26,7 @@ function StatusMessage({ openingHours }: { openingHours?: string }) {
   return (
     <span className="flex items-center gap-2">
       <span aria-hidden className={`h-2 w-2 rounded-full ${open ? 'bg-whatsapp' : 'bg-red-500'}`} />
-      {open ? 'Ouvert — réponse rapide' : 'Fermé — votre message sera traité à l’ouverture'}
+      {open ? 'Ouvert - réponse rapide' : 'Fermé - votre message sera traité à l’ouverture'}
     </span>
   )
 }

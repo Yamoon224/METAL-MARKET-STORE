@@ -114,7 +114,7 @@ export function CartDrawer() {
         customer_phone: info.phone.trim(),
         delivery_address: info.mode === 'delivery' ? info.address.trim() : PICKUP_ADDRESS,
         commune: info.mode === 'delivery' ? info.commune : undefined,
-        notes: [info.mode === 'pickup' ? PICKUP_ADDRESS : '', info.note.trim()].filter(Boolean).join(' — ') || undefined,
+        notes: [info.mode === 'pickup' ? PICKUP_ADDRESS : '', info.note.trim()].filter(Boolean).join(' - ') || undefined,
         items: items.map((item) => ({ product_variant_id: item.productVariantId, quantity: item.quantity })),
       })
 
@@ -331,7 +331,7 @@ export function CartDrawer() {
               <div className="mb-3 rounded-2xl bg-surface p-3.5 text-[15px]">
                 {items.map((item) => (
                   <p key={item.productVariantId} className="my-0.5">
-                    {item.quantity} × <b>{item.productName}</b> — {formatFcfa(item.unitPrice * item.quantity)}
+                    {item.quantity} × <b>{item.productName}</b> - {formatFcfa(item.unitPrice * item.quantity)}
                   </p>
                 ))}
                 <p className="mt-2">
@@ -341,7 +341,7 @@ export function CartDrawer() {
               <div className="mb-3 rounded-2xl bg-surface p-3.5 text-[15px]">
                 <p className="my-0.5">
                   <b>{info.mode === 'delivery' ? 'Livraison' : 'Retrait au dépôt'}</b>
-                  {info.mode === 'delivery' && ` — ${info.commune}, ${info.address}`}
+                  {info.mode === 'delivery' && ` - ${info.commune}, ${info.address}`}
                 </p>
                 <p className="my-0.5">
                   {info.name} · {info.phone}
