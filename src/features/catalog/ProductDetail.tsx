@@ -27,6 +27,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
   const [selectedVariantId, setSelectedVariantId] = useState<number | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [justAdded, setJustAdded] = useState(false)
+  const [activeImage, setActiveImage] = useState(0)
 
   useEffect(() => {
     if (!justAdded) return
@@ -43,6 +44,8 @@ export function ProductDetail({ slug }: ProductDetailProps) {
   }
 
   const currentProduct = product
+  const gallery = product.images?.length ? product.images : product.image_path ? [product.image_path] : []
+  const shownImage = Math.min(activeImage, Math.max(0, gallery.length - 1))
   const defaultVariant = pickDefaultVariant(currentProduct.variants)
   const selectedVariant =
     currentProduct.variants.find((variant) => variant.id === selectedVariantId) ?? defaultVariant
@@ -67,18 +70,35 @@ export function ProductDetail({ slug }: ProductDetailProps) {
 
   return (
     <div className="flex flex-col gap-6 md:flex-row">
-      <div className="flex aspect-square items-center justify-center rounded-md bg-surface text-brand-700 md:w-1/2">
-        {product.image_path ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={product.image_path}
-            alt={product.name}
-            className="h-full w-full rounded-md object-cover"
-          />
-        ) : (
-          <span aria-hidden className="text-6xl">
-            🔩
-          </span>
+      <div className="flex flex-col gap-3 md:w-1/2">
+        <div className="flex aspect-square items-center justify-center rounded-md bg-surface text-brand-700">
+          {gallery.length > 0 ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={gallery[shownImage]} alt={product.name} className="h-full w-full rounded-md object-cover" />
+          ) : (
+            <span aria-hidden className="text-6xl">
+              🔩
+            </span>
+          )}
+        </div>
+
+        {gallery.length > 1 && (
+          <ul aria-label="Photos du produit" className="flex flex-wrap gap-2">
+            {gallery.map((src, index) => (
+              <li key={src}>
+                <button
+                  type="button"
+                  onClick={() => setActiveImage(index)}
+                  aria-label={`Voir la photo ${index + 1}`}
+                  aria-current={index === shownImage}
+                  className={`h-16 w-16 overflow-hidden rounded-md border-2 ${index === shownImage ? 'border-accent-500' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
