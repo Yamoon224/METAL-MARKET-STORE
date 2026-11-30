@@ -91,4 +91,23 @@ describe('ProductDetail', () => {
     ])
     expect(await screen.findByRole('button', { name: /ajouté/i })).toBeInTheDocument()
   })
+
+  it('shows a thumbnail gallery and switches the main photo', async () => {
+    mockUseProduct({ data: buildProduct({ image_path: 'http://x/a.png', images: ['http://x/a.png', 'http://x/b.png'] }) })
+    const user = userEvent.setup()
+    render(<ProductDetail slug="fer-a-beton-haute-adherence" />)
+
+    expect(screen.getByAltText('Fer à béton haute adhérence')).toHaveAttribute('src', 'http://x/a.png')
+    await user.click(screen.getByRole('button', { name: 'Voir la photo 2' }))
+
+    expect(screen.getByAltText('Fer à béton haute adhérence')).toHaveAttribute('src', 'http://x/b.png')
+  })
+
+  it('falls back to the cover image when no gallery is provided', () => {
+    mockUseProduct({ data: buildProduct({ image_path: 'http://x/a.png' }) })
+    render(<ProductDetail slug="fer-a-beton-haute-adherence" />)
+
+    expect(screen.getByAltText('Fer à béton haute adhérence')).toHaveAttribute('src', 'http://x/a.png')
+    expect(screen.queryByRole('list', { name: 'Photos du produit' })).not.toBeInTheDocument()
+  })
 })

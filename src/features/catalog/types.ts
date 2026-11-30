@@ -27,6 +27,8 @@ export interface Product {
   slug: string
   description: string | null
   image_path: string | null
+  /** Ordered gallery (the first image is the cover); absent on older API responses. */
+  images?: string[]
   is_featured: boolean
   is_active: boolean
   category: Category
