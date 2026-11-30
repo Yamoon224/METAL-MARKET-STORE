@@ -1,9 +1,10 @@
+import { uuid } from '@/test/uuid'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LAST_ORDER_STORAGE_KEY, useLastOrderStore } from './useLastOrderStore'
 import type { Order } from './types'
 
 const order: Order = {
-  id: 1,
+  id: uuid(1),
   reference: 'CMD-ABC123',
   customer_name: 'Jean',
   customer_phone: '0700000000',

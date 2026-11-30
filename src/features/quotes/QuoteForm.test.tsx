@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -13,7 +14,7 @@ vi.mock('./useCreateQuoteRequest', () => ({
 function buildResponse(): CreateQuoteRequestResponse {
   return {
     quote_request: {
-      id: 1,
+      id: uuid(1),
       reference: 'DEV-ABC123',
       customer_name: 'Jean Kouassi',
       customer_phone: '0700000000',

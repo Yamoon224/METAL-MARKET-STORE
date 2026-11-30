@@ -6,8 +6,8 @@ import type { ProductVariant } from './types'
 
 export interface VariantPickerProps {
   variants: ProductVariant[]
-  value: number | null
-  onChange: (variantId: number) => void
+  value: string | null
+  onChange: (variantId: string) => void
 }
 
 export function VariantPicker({ variants, value, onChange }: VariantPickerProps) {

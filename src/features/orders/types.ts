@@ -1,5 +1,5 @@
 export interface CheckoutItemPayload {
-  product_variant_id: number
+  product_variant_id: string
   quantity: number
 }
 
@@ -13,8 +13,8 @@ export interface CheckoutPayload {
 }
 
 export interface OrderItem {
-  id: number
-  product_variant_id: number
+  id: string
+  product_variant_id: string
   product_name: string
   variant_label: string
   unit_price: number
@@ -23,7 +23,7 @@ export interface OrderItem {
 }
 
 export interface Order {
-  id: number
+  id: string
   reference: string
   customer_name: string
   customer_phone: string

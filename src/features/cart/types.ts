@@ -1,5 +1,5 @@
 export interface CartItem {
-  productVariantId: number
+  productVariantId: string
   productName: string
   productSlug: string
   variantLabel: string

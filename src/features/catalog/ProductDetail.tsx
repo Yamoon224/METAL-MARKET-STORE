@@ -24,7 +24,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
   const { data: product, isLoading, isError } = useProduct(slug)
   const addItem = useCartStore((state) => state.addItem)
 
-  const [selectedVariantId, setSelectedVariantId] = useState<number | null>(null)
+  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [justAdded, setJustAdded] = useState(false)
   const [activeImage, setActiveImage] = useState(0)

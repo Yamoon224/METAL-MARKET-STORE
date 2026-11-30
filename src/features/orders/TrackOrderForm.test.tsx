@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -9,7 +10,7 @@ vi.mock('./api', () => ({ lookupOrder: vi.fn() }))
 
 const response = {
   data: {
-    id: 1,
+    id: uuid(1),
     reference: 'CMD-ABC123',
     customer_name: 'Jean',
     customer_phone: '0700000000',
@@ -22,8 +23,8 @@ const response = {
     total: 10000,
     items: [
       {
-        id: 1,
-        product_variant_id: 10,
+        id: uuid(1),
+        product_variant_id: uuid(10),
         product_name: 'Fer à béton',
         variant_label: 'Ø12',
         unit_price: 5000,

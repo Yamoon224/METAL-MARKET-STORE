@@ -10,13 +10,22 @@ import { buildProductWhatsappMessage, buildWhatsappUrl, type WhatsappOrderLine }
 
 const HUES = [28, 205, 170, 12, 265, 350]
 
-export function categoryHue(categoryId: number | null | undefined): number {
-  return HUES[Math.abs((categoryId ?? 1) - 1) % HUES.length]
+/** Stable small integer derived from an id (UUIDs are not numeric). */
+function seedFrom(value: string | number): number {
+  if (typeof value === 'number') {
+    return Math.abs(value)
+  }
+
+  return Array.from(value).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 100_003, 7)
+}
+
+export function categoryHue(categoryId: string | null | undefined): number {
+  return HUES[seedFrom(categoryId ?? '') % HUES.length]
 }
 
 /** Placeholder review count derived from the product id until real reviews exist. */
-export function placeholderReviewCount(seed: number): number {
-  return ((seed * 37) % 170) + 12
+export function placeholderReviewCount(seed: string | number): number {
+  return ((seedFrom(seed) * 37) % 170) + 12
 }
 
 export interface ProductTileProps {
@@ -30,7 +39,7 @@ export interface ProductTileProps {
   /** `null` means "sur devis". */
   price: number | null
   compareAtPrice?: number | null
-  ratingSeed: number
+  ratingSeed: string | number
   /** Present when the product can be added to the cart straight from the card. */
   onAdd?: (quantity: number) => void
   maxQuantity?: number

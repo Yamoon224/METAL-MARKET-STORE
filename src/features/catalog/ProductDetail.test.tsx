@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -14,11 +15,11 @@ vi.mock('@/features/settings/useSiteSettings', () => ({
   useSiteSettings: () => ({ data: { whatsapp_number: '2250700000000' } }),
 }))
 
-const category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
+const category = { id: uuid(1), name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
 
 function buildProduct(overrides: Partial<Product> = {}): Product {
   return {
-    id: 1,
+    id: uuid(1),
     name: 'Fer à béton haute adhérence',
     slug: 'fer-a-beton-haute-adherence',
     description: 'Un fer à béton de qualité pour vos fondations.',
@@ -30,7 +31,7 @@ function buildProduct(overrides: Partial<Product> = {}): Product {
     has_discount: false,
     variants: [
       {
-        id: 10,
+        id: uuid(10),
         label: 'Ø12 - barre 12 m',
         sku: 'FB-12',
         unit: 'barre',
@@ -87,7 +88,7 @@ describe('ProductDetail', () => {
     await user.click(screen.getByRole('button', { name: /ajouter au panier/i }))
 
     expect(useCartStore.getState().items).toEqual([
-      expect.objectContaining({ productVariantId: 10, quantity: 2, unitPrice: 5000 }),
+      expect.objectContaining({ productVariantId: uuid(10), quantity: 2, unitPrice: 5000 }),
     ])
     expect(await screen.findByRole('button', { name: /ajouté/i })).toBeInTheDocument()
   })

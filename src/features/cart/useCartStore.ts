@@ -13,8 +13,8 @@ export function totalQuantity(items: CartItem[]): number {
 interface CartState {
   items: CartItem[]
   addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void
-  removeItem: (productVariantId: number) => void
-  updateQuantity: (productVariantId: number, quantity: number) => void
+  removeItem: (productVariantId: string) => void
+  updateQuantity: (productVariantId: string, quantity: number) => void
   clear: () => void
 }
 
@@ -53,6 +53,11 @@ export const useCartStore = create<CartState>()(
         })),
       clear: () => set({ items: [] }),
     }),
-    { name: 'metal-market-cart' },
+    {
+      name: 'metal-market-cart',
+      // v1: variant ids became UUIDs, so carts saved with numeric ids are dropped.
+      version: 1,
+      migrate: (persisted, version) => (version < 1 ? { items: [] } : (persisted as CartState)),
+    },
   ),
 )

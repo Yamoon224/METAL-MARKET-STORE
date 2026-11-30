@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { describe, expect, it, vi } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { createTestQueryWrapper } from '@/test/queryClientWrapper'
@@ -6,7 +7,7 @@ import * as apiClient from '@/lib/apiClient'
 
 describe('useCategories', () => {
   it('fetches and unwraps the categories collection', async () => {
-    const category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
+    const category = { id: uuid(1), name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true }
     vi.spyOn(apiClient, 'apiFetch').mockResolvedValueOnce({ data: [category] })
 
     const { Wrapper } = createTestQueryWrapper()

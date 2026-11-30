@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -6,7 +7,7 @@ import type { ProductVariant } from './types'
 
 function buildVariant(overrides: Partial<ProductVariant> = {}): ProductVariant {
   return {
-    id: 1,
+    id: uuid(1),
     label: 'Ø12 - barre 12 m',
     sku: 'FB-12',
     unit: 'barre',
@@ -22,9 +23,9 @@ function buildVariant(overrides: Partial<ProductVariant> = {}): ProductVariant {
 
 describe('VariantPicker', () => {
   it('renders every variant with its label and price', () => {
-    const variants = [buildVariant({ id: 1 }), buildVariant({ id: 2, label: 'Ø10', price: 4000, effective_price: 4000 })]
+    const variants = [buildVariant({ id: uuid(1) }), buildVariant({ id: uuid(2), label: 'Ø10', price: 4000, effective_price: 4000 })]
 
-    render(<VariantPicker variants={variants} value={1} onChange={vi.fn()} />)
+    render(<VariantPicker variants={variants} value={uuid(1)} onChange={vi.fn()} />)
 
     expect(screen.getByText(/Ø12 - barre 12 m/)).toBeInTheDocument()
     expect(screen.getByText(/Ø10/)).toBeInTheDocument()
@@ -33,9 +34,9 @@ describe('VariantPicker', () => {
   it('disables an out-of-stock variant and does not call onChange when clicked', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    const variants = [buildVariant({ id: 1, stock_quantity: 0 }), buildVariant({ id: 2 })]
+    const variants = [buildVariant({ id: uuid(1), stock_quantity: 0 }), buildVariant({ id: uuid(2) })]
 
-    render(<VariantPicker variants={variants} value={2} onChange={onChange} />)
+    render(<VariantPicker variants={variants} value={uuid(2)} onChange={onChange} />)
 
     expect(screen.getByText('Rupture de stock')).toBeInTheDocument()
     const radios = screen.getAllByRole('radio')
@@ -48,11 +49,11 @@ describe('VariantPicker', () => {
   it('calls onChange with the clicked variant id', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    const variants = [buildVariant({ id: 1 }), buildVariant({ id: 2, label: 'Ø10' })]
+    const variants = [buildVariant({ id: uuid(1) }), buildVariant({ id: uuid(2), label: 'Ø10' })]
 
-    render(<VariantPicker variants={variants} value={1} onChange={onChange} />)
+    render(<VariantPicker variants={variants} value={uuid(1)} onChange={onChange} />)
 
     await user.click(screen.getAllByRole('radio')[1])
-    expect(onChange).toHaveBeenCalledWith(2)
+    expect(onChange).toHaveBeenCalledWith(uuid(2))
   })
 })
