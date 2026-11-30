@@ -1,5 +1,5 @@
 export interface Category {
-  id: number
+  id: string
   name: string
   slug: string
   icon: string | null
@@ -9,7 +9,7 @@ export interface Category {
 }
 
 export interface ProductVariant {
-  id: number
+  id: string
   label: string
   sku: string
   unit: string
@@ -22,7 +22,7 @@ export interface ProductVariant {
 }
 
 export interface Product {
-  id: number
+  id: string
   name: string
   slug: string
   description: string | null

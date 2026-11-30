@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -13,7 +14,7 @@ vi.mock('@/features/settings/useSiteSettings', () => ({
 vi.mock('@/features/orders/api', () => ({ createOrder: vi.fn() }))
 
 const ITEM = {
-  productVariantId: 10,
+  productVariantId: uuid(10),
   productName: 'Fer à béton Ø 12',
   productSlug: 'fer-a-beton',
   variantLabel: 'barre de 12 m',
@@ -78,7 +79,7 @@ describe('CartDrawer', () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
     vi.mocked(ordersApi.createOrder).mockResolvedValue({
       data: {
-        id: 1,
+        id: uuid(1),
         reference: 'CMD-ABC123',
         customer_name: 'Jean Kouassi',
         customer_phone: '0707209779',

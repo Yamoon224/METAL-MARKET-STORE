@@ -1,11 +1,12 @@
+import { uuid } from '@/test/uuid'
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { CategoryBar } from './CategoryBar'
 
 const categories = [
-  { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true },
-  { id: 2, name: 'Tôles & couverture', slug: 'toles-couverture', icon: '🏠', sort_order: 1, is_active: true },
+  { id: uuid(1), name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 0, is_active: true },
+  { id: uuid(2), name: 'Tôles & couverture', slug: 'toles-couverture', icon: '🏠', sort_order: 1, is_active: true },
 ]
 
 describe('CategoryBar', () => {

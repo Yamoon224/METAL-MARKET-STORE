@@ -6,7 +6,7 @@ export interface QuoteRequestPayload {
 }
 
 export interface QuoteRequest {
-  id: number
+  id: string
   reference: string
   customer_name: string
   customer_phone: string
