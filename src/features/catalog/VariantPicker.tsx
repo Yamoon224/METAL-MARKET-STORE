@@ -13,16 +13,53 @@ export interface VariantPickerProps {
 }
 
 export function VariantPicker({ variants, value, onChange, optionName }: VariantPickerProps) {
-  const selectedLabel = variants.find((variant) => variant.id === value)?.label
+  const selectedVariant = variants.find((variant) => variant.id === value)
+
+  if (optionName) {
+    return (
+      <div role="radiogroup" aria-label={optionName} className="flex flex-col gap-2">
+        <p className="text-sm font-medium text-brand-900">
+          {optionName}
+          {selectedVariant ? ` : ${selectedVariant.label}` : ''}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {variants.map((variant) => {
+            const outOfStock = !variant.is_active || variant.stock_quantity <= 0
+            const selected = value === variant.id
+
+            return (
+              <label
+                key={variant.id}
+                className={clsx(
+                  'min-w-12 cursor-pointer rounded-md border px-3 py-2 text-center text-sm transition-colors',
+                  selected ? 'border-accent-500 bg-accent-500 text-white' : 'border-border bg-background text-brand-900 hover:border-accent-500',
+                  outOfStock && 'cursor-not-allowed line-through opacity-40 hover:border-border',
+                )}
+              >
+                <input
+                  type="radio"
+                  name="variant"
+                  className="sr-only"
+                  value={variant.id}
+                  checked={selected}
+                  disabled={outOfStock}
+                  aria-label={outOfStock ? `${variant.label} (rupture de stock)` : variant.label}
+                  onChange={() => onChange(variant.id)}
+                />
+                {variant.label}
+              </label>
+            )
+          })}
+        </div>
+        {selectedVariant && (
+          <PriceTag price={selectedVariant.effective_price} compareAtPrice={selectedVariant.compare_at_price} />
+        )}
+      </div>
+    )
+  }
 
   return (
     <div role="radiogroup" aria-label="Choix de la variante" className="flex flex-col gap-2">
-      {optionName && (
-        <p className="text-sm font-medium text-brand-900">
-          {optionName}
-          {selectedLabel ? ` : ${selectedLabel}` : ''}
-        </p>
-      )}
       {variants.map((variant) => {
         const outOfStock = !variant.is_active || variant.stock_quantity <= 0
         const selected = value === variant.id
