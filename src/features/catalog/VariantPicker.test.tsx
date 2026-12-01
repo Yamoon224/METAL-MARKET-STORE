@@ -56,4 +56,22 @@ describe('VariantPicker', () => {
     await user.click(screen.getAllByRole('radio')[1])
     expect(onChange).toHaveBeenCalledWith(uuid(2))
   })
+
+  it('shows the option name and one chip per value, with the selected price', async () => {
+    const onChange = vi.fn()
+    const variants = [
+      buildVariant({ id: uuid(1), label: '38', effective_price: 45000 }),
+      buildVariant({ id: uuid(2), label: '40', effective_price: 47000 }),
+      buildVariant({ id: uuid(3), label: '41', stock_quantity: 0 }),
+    ]
+
+    render(<VariantPicker variants={variants} value={uuid(2)} onChange={onChange} optionName="Pointure" />)
+
+    expect(screen.getByText('Pointure : 40')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: '38' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /41/ })).toBeDisabled()
+
+    await userEvent.click(screen.getByRole('radio', { name: '38' }))
+    expect(onChange).toHaveBeenCalledWith(uuid(1))
+  })
 })

@@ -52,6 +52,12 @@ export function ProductDetail({ slug }: ProductDetailProps) {
     currentProduct.variants.find((variant) => variant.id === selectedVariantId) ?? defaultVariant
   const canAddToCart = Boolean(selectedVariant) && !!selectedVariant && selectedVariant.stock_quantity > 0
 
+  const fullVariantLabel = selectedVariant
+    ? currentProduct.option_name
+      ? `${currentProduct.option_name} ${selectedVariant.label}`
+      : selectedVariant.label
+    : ''
+
   function handleAddToCart() {
     if (!selectedVariant || !canAddToCart) return
 
@@ -60,7 +66,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
         productVariantId: selectedVariant.id,
         productName: currentProduct.name,
         productSlug: currentProduct.slug,
-        variantLabel: selectedVariant.label,
+        variantLabel: fullVariantLabel,
         unit: selectedVariant.unit,
         unitPrice: selectedVariant.effective_price,
       },
@@ -157,7 +163,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
           <WhatsappOrderButton
             line={{
               productName: product.name,
-              variantLabel: selectedVariant.label,
+              variantLabel: fullVariantLabel,
               quantity,
               unitPrice: selectedVariant.effective_price,
             }}
