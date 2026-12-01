@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { UnderConstruction } from "@/components/layout/UnderConstruction";
 import { Toaster } from "@/components/layout/Toaster";
 import { CartDrawer } from "@/features/cart/CartDrawer";
 import { SiteFooter } from "@/features/settings/SiteFooter";
@@ -24,9 +25,13 @@ const barlowCondensed = Barlow_Condensed({
   weight: ["700", "800"],
 });
 
+/** The site is hidden behind a "under construction" page until UNDER_CONSTRUCTION=false is set. */
+const underConstruction = process.env.UNDER_CONSTRUCTION !== "false";
+
 export const metadata: Metadata = {
   title: "Metal Market",
   description: "Matériaux de construction en Côte d'Ivoire - fer à béton, tôles, quincaillerie.",
+  robots: underConstruction ? { index: false, follow: false } : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,15 +40,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col pb-16 md:pb-0">
-        <Providers>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <FloatingContact />
-          <CartDrawer />
-          <Toaster />
-        </Providers>
+      <body className={underConstruction ? "min-h-full" : "flex min-h-full flex-col pb-16 md:pb-0"}>
+        {underConstruction ? (
+          <UnderConstruction />
+        ) : (
+          <Providers>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <FloatingContact />
+            <CartDrawer />
+            <Toaster />
+          </Providers>
+        )}
       </body>
     </html>
   );
