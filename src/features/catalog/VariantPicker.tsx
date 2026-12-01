@@ -8,11 +8,21 @@ export interface VariantPickerProps {
   variants: ProductVariant[]
   value: string | null
   onChange: (variantId: string) => void
+  /** Name of the option the variants represent (e.g. "Pointure"). */
+  optionName?: string | null
 }
 
-export function VariantPicker({ variants, value, onChange }: VariantPickerProps) {
+export function VariantPicker({ variants, value, onChange, optionName }: VariantPickerProps) {
+  const selectedLabel = variants.find((variant) => variant.id === value)?.label
+
   return (
     <div role="radiogroup" aria-label="Choix de la variante" className="flex flex-col gap-2">
+      {optionName && (
+        <p className="text-sm font-medium text-brand-900">
+          {optionName}
+          {selectedLabel ? ` : ${selectedLabel}` : ''}
+        </p>
+      )}
       {variants.map((variant) => {
         const outOfStock = !variant.is_active || variant.stock_quantity <= 0
         const selected = value === variant.id

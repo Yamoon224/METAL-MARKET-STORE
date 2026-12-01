@@ -26,6 +26,8 @@ export interface Product {
   name: string
   slug: string
   description: string | null
+  /** What the variants differ by (e.g. "Pointure"); null when unset. */
+  option_name?: string | null
   image_path: string | null
   /** Ordered gallery (the first image is the cover); absent on older API responses. */
   images?: string[]
