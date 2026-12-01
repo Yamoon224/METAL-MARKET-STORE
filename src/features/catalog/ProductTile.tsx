@@ -1,5 +1,6 @@
 'use client'
 
+import { ZoomImage } from './ZoomImage'
 import { useState } from 'react'
 import Link from 'next/link'
 import { formatFcfa } from '@/lib/currency'
@@ -78,8 +79,7 @@ export function ProductTile({
         style={{ background: `color-mix(in srgb, hsl(${hue} 85% 55%) 17%, var(--background))` }}
       >
         {imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt={name} className="h-full w-full object-cover" />
+          <ZoomImage src={imageUrl} alt={name} zoom={1.8} className="h-full w-full" />
         ) : (
           <span aria-hidden>{icon ?? '🔩'}</span>
         )}
