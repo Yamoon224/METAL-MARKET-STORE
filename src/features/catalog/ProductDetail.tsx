@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { useCartStore } from '@/features/cart/useCartStore'
 import { useProduct } from './useProduct'
+import { ZoomImage } from './ZoomImage'
 import { VariantPicker } from './VariantPicker'
 import { WhatsappOrderButton } from './WhatsappOrderButton'
 import type { ProductVariant } from './types'
@@ -73,8 +74,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
       <div className="flex flex-col gap-3 md:w-1/2">
         <div className="flex aspect-square items-center justify-center rounded-md bg-surface text-brand-700">
           {gallery.length > 0 ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={gallery[shownImage]} alt={product.name} className="h-full w-full rounded-md object-cover" />
+            <ZoomImage src={gallery[shownImage]} alt={product.name} className="h-full w-full rounded-md" />
           ) : (
             <span aria-hidden className="text-6xl">
               🔩
@@ -115,6 +115,7 @@ export function ProductDetail({ slug }: ProductDetailProps) {
 
         <VariantPicker
           variants={product.variants}
+          optionName={product.option_name}
           value={selectedVariant?.id ?? null}
           onChange={setSelectedVariantId}
         />
